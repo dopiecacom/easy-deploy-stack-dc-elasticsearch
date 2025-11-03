@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.2.0
+    container_name: elasticsearch
+    ports:
+#      - "9200:9200" #uncomment to make public
+    environment:
+      - discovery.type=single-node
+#      - ELASTIC_PASSWORD="yourpassword"
+    deploy:
+      resources:
+        limits:
+          memory: 2g
+    networks:
+      - easy-deploy-stack-network
+
+networks:
+  easy-deploy-stack-network:
+    external: true
